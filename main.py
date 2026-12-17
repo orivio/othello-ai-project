@@ -2,11 +2,11 @@ import time
 
 
 # -------------------------------------------------------------------------------------
-# --------------------------------_____----____----____--------------------------------
-# ------------------/\----/\-----/--_--\--|--_-\--|------||----------------------------
-# -----------------//\\--//\\----|-/-\-|--|-|-\-|-|____--||-----o----------------------
-# ----------------//--\\//--\\---|-\_/-|--|-|_/-|-|------||----------------------------
-# ---------------//----\/----\\--\_____/--|____/--|____--|____--o----------------------
+# -------------------__-----------_____----____----____---_----------------------------
+# ------------------/  \----/\-----/  _  \--|  _ \--|------| |---------------------------
+# -----------------/ __ \__--//\\----| / \ |--| | \ |-|____--| |-----o---------------------
+# ----------------/ /--\    /--\\---| \_/ |--| |_/ |-|------| |___------------------------
+# ---------------/ /----\__---\\--\_____/--|____/--|____--|_____|-o---------------------
 # -------------------------------------------------------------------------------------
 
 class OthelloModel:
@@ -33,7 +33,7 @@ class OthelloModel:
         flips = []
         curr_r = r + dr
         curr_c = c + dc
-        while (0 <= r < self.size and 0 <= c <self.size):
+        while (0 <= curr_r < self.size and 0 <= curr_c < self.size):
             cell = self.grid[curr_r][curr_c]
             if cell == opponent:
                 flips.append((curr_r, curr_c))
@@ -136,7 +136,11 @@ class ConsoleView:
     def prompt_move(self, player, valid_moves):
         valid_set = set(valid_moves)
         while True:
-            raw = input(f"Player {player}, enter move as 'row col' (e.g. 2 3): ").strip()
+            try:
+                raw = input(f"Player {player}, enter move as 'row col' (e.g. 2 3): ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\nInput interrupted. Exiting.")
+                raise SystemExit(0)
             parts = raw.replace(",", " ").split()
             if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
                 move = (int(parts[0]), int(parts[1]))
@@ -568,7 +572,11 @@ def main():
     print("1. Human (B) vs AI (W)")
     print("2. AI (B) vs Human (W)")
     print("3. AI (B) vs AI (W)")
-    choice = input("Choose mode (1/2/3): ").strip()
+    try:
+        choice = input("Choose mode (1/2/3): ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print("\nInput interrupted. Exiting.")
+        return
 
     if choice == "2":
         agents = {
